@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación de Boda</title>
+
+<style>
+body{
+    font-family: Georgia, serif;
+    margin:0;
+    background:#f7f2eb;
+    color:#333;
+    text-align:center;
+}
+
+.hero{
+    padding:80px 20px;
+    background:#fff;
+}
+
+h1{
+    font-size:3em;
+    margin-bottom:10px;
+}
+
+.fecha{
+    font-size:1.4em;
+    color:#8a6d3b;
+}
+
+.seccion{
+    padding:50px 20px;
+}
+
+.contador{
+    font-size:2em;
+    font-weight:bold;
+    color:#b8860b;
+}
+
+.boton{
+    display:inline-block;
+    margin-top:20px;
+    padding:15px 30px;
+    background:#b8860b;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+}
+
+.card{
+    background:white;
+    max-width:700px;
+    margin:auto;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+footer{
+    padding:40px;
+    background:#fff;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+<h1>Beto & Novia</h1>
+<p class="fecha">15 de Octubre de 2027</p>
+<p>Tenemos el honor de invitarte a nuestra boda</p>
+</section>
+
+<section class="seccion">
+<div class="card">
+<h2>Cuenta Regresiva</h2>
+<div id="contador" class="contador"></div>
+</div>
+</section>
+
+<section class="seccion">
+<div class="card">
+<h2>Ceremonia</h2>
+<p>Templo por definir</p>
+
+<h2>Recepción</h2>
+<p>Salón por definir</p>
+
+<a class="boton" href="https://maps.google.com" target="_blank">
+Ver ubicación
+</a>
+</div>
+</section>
+
+<section class="seccion">
+<div class="card">
+<h2>Confirmar asistencia</h2>
+
+<form>
+<input type="text" placeholder="Nombre" style="padding:10px;width:80%;margin:10px;"><br>
+
+<input type="number" placeholder="Número de asistentes" style="padding:10px;width:80%;margin:10px;"><br>
+
+<button class="boton" type="button">
+Enviar confirmación
+</button>
+
+</form>
+
+</div>
+</section>
+
+<footer>
+<p>¡Esperamos compartir este día contigo!</p>
+</footer>
+
+<script>
+
+const fechaBoda = new Date("Oct 15, 2027 17:00:00").getTime();
+
+setInterval(function(){
+
+const ahora = new Date().getTime();
+const distancia = fechaBoda - ahora;
+
+const dias = Math.floor(distancia/(1000*60*60*24));
+const horas = Math.floor((distancia%(1000*60*60*24))/(1000*60*60));
+const minutos = Math.floor((distancia%(1000*60*60))/(1000*60));
+const segundos = Math.floor((distancia%(1000*60))/1000);
+
+document.getElementById('contador').innerHTML =
+dias + " días " +
+horas + " h " +
+minutos + " m " +
+segundos + " s";
+
+},1000);
+
+</script>
+
+</body>
+</html>
