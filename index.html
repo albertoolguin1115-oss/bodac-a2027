@@ -1,86 +1,102 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invitación de Boda - Beto & Novia</title>
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f9f6f0;
-            color: #333;
-            text-align: center;
-            padding: 20px;
-            margin: 0;
-        }
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-        }
-        .wedding-img {
-            width: 100%;
-            max-width: 500px;
-            height: auto;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-        h1 { color: #b39256; font-size: 2.5em; margin-bottom: 5px; }
-        h2 { color: #555; font-size: 1.5em; margin-top: 25px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
-        p { font-size: 1.1em; line-height: 1.6; }
-        .btn {
-            display: inline-block;
-            background-color: #b39256;
-            color: #fff;
-            padding: 12px 25px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            margin-top: 10px;
-            cursor: pointer;
-            border: none;
-            font-size: 1em;
-            transition: background 0.3s;
-        }
-        .btn:hover { background-color: #9a7d46; }
-        .step { display: none; }
-        .step.active { display: block; }
-        select, input {
-            width: 80%;
-            padding: 10px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 1em;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación de Boda</title>
+
+<style>
+body{
+    font-family: Playfair Display, serif;
+    margin:0;
+    background:#f7f2eb;
+    color:#333;
+    text-align:center;
+}
+
+.hero{
+    padding:80px 20px;
+    background:#fff;
+}
+
+h1{
+    font-size:3em;
+    margin-bottom:10px;
+}
+
+.fecha{
+    font-size:1.4em;
+    color:#8a6d3b;
+}
+
+.seccion{
+    padding:50px 20px;
+}
+
+.contador{
+    font-size:2em;
+    font-weight:bold;
+    color:#b8860b;
+}
+
+.boton{
+    display:inline-block;
+    margin-top:20px;
+    padding:15px 30px;
+    background:#b8860b;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+}
+
+.card{
+    background:white;
+    max-width:700px;
+    margin:auto;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+footer{
+    padding:40px;
+    background:#fff;
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
-    <!-- 1. Foto al principio -->
-    <img src="tu-foto.jpg" alt="Beto y Novia" class="wedding-img">
+<section class="hero">
+<h1>Beto & Novia</h1>
+<p class="fecha">10 de Abril de 2027</p>
+<p>Tenemos el honor de invitarte a nuestra boda</p>
+</section>
 
-    <h1>Beto & Novia</h1>
-    <p><strong>10 de Abril de 2027</strong></p>
-    <p>Tenemos el honor de invitarte a nuestra boda</p>
+<section class="seccion">
+<div class="card">
+<h2>Cuenta Regresiva</h2>
+<div id="contador" class="contador"></div>
+</div>
+</section>
 
-    <h2>Cuenta Regresiva</h2>
-    <!-- Aquí puedes integrar tu script actual de cuenta regresiva -->
-    <div id="countdown"><p>Faltan pocos días...</p></div>
+<section class="seccion">
+<div class="card">
+<h2>Ceremonia</h2>
+<p>Templo de San Agustin</p>
 
-    <h2>Ceremonia</h2>
-    <p><strong>Templo de San Agustín</strong></p>
+<h2>Recepción</h2>
+<p>Salón Casa Victoria</p>
 
-    <h2>Recepción</h2>
-    <p><strong>Salón Casa Victoria</strong></p>
-    <!-- 2. Botón de ver ubicación con tu enlace -->
-    <a href="https://google.com" target="_blank" class="btn">Ver ubicación</a>
+<a class="boton" href="https://maps.google.com" target="_blank">
+Ver ubicación
+</a>
+</div>
+</section>
 
-<!-- Reemplaza tu sección actual de Confirmar asistencia por esta -->
+<section class="seccion">
+<div class="card">
+    
 <h2>Confirmar asistencia</h2>
 
 <div id="rsvp-container">
@@ -177,6 +193,36 @@ function enviarDatosConfirmacion() {
 }
 </script>
 
+</div>
+</section>
+
+<footer>
+<p>¡Esperamos compartir este día contigo!</p>
+</footer>
+
+<script>
+
+const fechaBoda = new Date("April 10, 2027 16:00:00").getTime();
+
+setInterval(function(){
+
+const ahora = new Date().getTime();
+const distancia = fechaBoda - ahora;
+
+const dias = Math.floor(distancia/(1000*60*60*24));
+const horas = Math.floor((distancia%(1000*60*60*24))/(1000*60*60));
+const minutos = Math.floor((distancia%(1000*60*60))/(1000*60));
+const segundos = Math.floor((distancia%(1000*60))/1000);
+
+document.getElementById('contador').innerHTML =
+dias + " días " +
+horas + " h " +
+minutos + " m " +
+segundos + " s";
+
+},1000);
+
+</script>
 
 </body>
 </html>
