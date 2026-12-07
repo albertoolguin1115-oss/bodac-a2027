@@ -179,17 +179,52 @@ function enviarDatosConfirmacion() {
     const totalAsistentes = listaNombres.length;
     const mensajeNombres = listaNombres.join(', ');
 
-    // CONFIGURACIÓN DE ENVÍO POR WHATSAPP
-    // Cambia este número por tu WhatsApp real incluyendo el código de tu país (ej. 52 para México)
-    const numeroWhatsApp = "521234567890"; 
-    const textoMensaje = `¡Hola! Confirmo mi asistencia a la boda. Seremos en total ${totalAsistentes} persona(s). Nombres: ${mensajeNombres}.`;
-    const urlFinal = `https://wa.me{numeroWhatsApp}?text=${encodeURIComponent(textoMensaje)}`;
+   function enviarDatosConfirmacion() {
+    const inputsNombres = document.querySelectorAll('.input-nombre-invitado');
+    let listaNombres = [];
+    let camposCompletos = true;
 
-    // Abre el WhatsApp del novio/novia listo para enviar el mensaje estructurado
-    window.open(urlFinal, '_blank');
+    // Validar que se hayan escrito todos los nombres
+    inputsNombres.forEach(input => {
+        if (input.value.trim() === '') {
+            camposCompletos = false;
+            input.style.borderColor = 'red';
+        } else {
+            input.style.borderColor = '#ccc';
+            listaNombres.push(input.value.trim());
+        }
+    });
 
-    // Mensaje de éxito en la pantalla
-    document.getElementById('rsvp-container').innerHTML = '<p style="color: green; font-weight: bold; font-size: 1.2em; margin-top: 20px;">¡Muchas gracias! Tu confirmación ha sido enviada por WhatsApp.</p>';
+    if (!camposCompletos) {
+        alert('Por favor, escribe los nombres de todos los asistentes.');
+        return;
+    }
+
+    const totalAsistentes = listaNombres.length;
+    const mensajeNombres = listaNombres.join(', ');
+
+    // CONFIGURACIÓN DEL CORREO ELECTRÓNICO
+    // REEMPLAZA ESTE CORREO por el tuyo donde quieras recibir las confirmaciones
+    const correoDestino = "tu-correo@ejemplo.com"; 
+    
+    const asunto = encodeURIComponent("Confirmación de Asistencia - Boda Beto & Novia");
+    const cuerpoTexto = encodeURIComponent(
+        `¡Hola!\n\n` +
+        `Confirmo la asistencia a la boda.\n` +
+        `Número de asistentes: ${totalAsistentes}\n` +
+        `Nombres de las personas: ${mensajeNombres}\n\n` +
+        `¡Nos vemos pronto!`
+    );
+
+    // Crear el enlace mailto y redirigir
+    window.location.href = `mailto:${correoDestino}?subject=${asunto}&body=${cuerpoTexto}`;
+
+    // Cambiar la vista de la tarjeta por un mensaje de éxito
+    document.getElementById('rsvp-container').innerHTML = 
+        '<p style="color: green; font-weight: bold; font-size: 1.2em; margin-top: 20px;">' +
+        '¡Muchas gracias! Se ha abierto tu aplicación de correo para enviar la confirmación.' +
+        '</p>';
+}
 }
 </script>
 
