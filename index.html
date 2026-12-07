@@ -80,94 +80,103 @@
     <!-- 2. Botón de ver ubicación con tu enlace -->
     <a href="https://google.com" target="_blank" class="btn">Ver ubicación</a>
 
-    <h2>Confirmar asistencia</h2>
-    
-    <!-- 3. Flujo de confirmación por pasos -->
-    <div id="rsvp-flow">
-        <!-- Paso 1: Cantidad de asistentes -->
-        <div id="step-1" class="step active">
-            <p>¿Cuántas personas asistirán?</p>
-            <select id="attendance-count">
-                <option value="1">1 Persona</option>
-                <option value="2">2 Personas</option>
-                <option value="3">3 Personas</option>
-                <option value="4">4 Personas</option>
-            </select>
-            <br>
-            <button class="btn" onclick="goToStep2()">Siguiente</button>
-        </div>
+<!-- Reemplaza tu sección actual de Confirmar asistencia por esta -->
+<h2>Confirmar asistencia</h2>
 
-        <!-- Paso 2: Ingresar nombres -->
-        <div id="step-2" class="step">
-            <p>Por favor, ingresa los nombres de los asistentes:</p>
-            <div id="names-inputs-container"></div>
-            <button class="btn" onclick="sendConfirmation()">Enviar confirmación</button>
-        </div>
+<div id="rsvp-container">
+    <!-- Paso 1: Selección de asistentes -->
+    <p>¿Cuántas personas asistirán?</p>
+    <select id="asistentes-select" onchange="generarCamposNombres()">
+        <option value="0" disabled selected>Selecciona una opción...</option>
+        <option value="1">1 Persona</option>
+        <option value="2">2 Personas</option>
+        <option value="3">3 Personas</option>
+        <option value="4">4 Personas</option>
+    </select>
 
-        <!-- Paso 3: Confirmación Final -->
-        <div id="step-3" class="step">
-            <p style="color: green; font-weight: bold;">¡Muchas gracias! Tu confirmación ha sido registrada.</p>
-        </div>
-    </div>
+    <!-- Paso 2: Contenedor dinámico donde aparecerán las opciones para los nombres -->
+    <div id="contenedor-nombres" style="margin-top: 15px;"></div>
+
+    <!-- Botón de envío general -->
+    <button class="btn" id="btn-enviar" onclick="enviarDatosConfirmacion()" style="display: none;">Enviar confirmación</button>
 </div>
 
 <script>
-    // Función para pasar al paso 2 y generar dinámicamente los campos de texto
-    function goToStep2() {
-        const count = document.getElementById('attendance-count').value;
-        const container = document.getElementById('names-inputs-container');
-        container.innerHTML = ''; // Limpiar si se regresa
-
-        for (let i = 1; i <= count; i++) {
+function generarCamposNombres() {
+    const cantidad = document.getElementById('asistentes-select').value;
+    const contenedor = document.getElementById('contenedor-nombres');
+    const botonEnviar = document.getElementById('btn-enviar');
+    
+    // Limpiamos lo que haya previamente
+    contenedor.innerHTML = '';
+    
+    if(cantidad > 0) {
+        // Creamos un subtítulo o instrucción para los nombres
+        const instruccion = document.createElement('p');
+        instruccion.textContent = 'Por favor, ingresa los nombres de los asistentes:';
+        instruccion.style.fontWeight = 'bold';
+        contenedor.appendChild(instruccion);
+        
+        // Generamos las cajas de texto requeridas según la selección
+        for (let i = 1; i <= cantidad; i++) {
             const input = document.createElement('input');
             input.type = 'text';
             input.placeholder = `Nombre del asistente ${i}`;
-            input.className = 'guest-name';
-            input.required = true;
-            container.appendChild(input);
+            input.className = 'input-nombre-invitado';
+            input.style.width = '80%';
+            input.style.padding = '10px';
+            input.style.margin = '8px 0';
+            input.style.border = '1px solid #ccc';
+            input.style.borderRadius = '5px';
+            input.style.fontSize = '1em';
+            contenedor.appendChild(input);
         }
+        
+        // Mostramos el botón de enviar
+        botonEnviar.style.display = 'inline-block';
+    } else {
+        botonEnviar.style.display = 'none';
+    }
+}
 
-        document.getElementById('step-1').classList.remove('active');
-        document.getElementById('step-2').classList.add('active');
+function enviarDatosConfirmacion() {
+    const inputsNombres = document.querySelectorAll('.input-nombre-invitado');
+    let listaNombres = [];
+    let camposCompletos = true;
+
+    // Validamos que no dejen campos vacíos
+    inputsNombres.forEach(input => {
+        if (input.value.trim() === '') {
+            camposCompletos = false;
+            input.style.borderColor = 'red';
+        } else {
+            input.style.borderColor = '#ccc';
+            listaNombres.push(input.value.trim());
+        }
+    });
+
+    if (!camposCompletos) {
+        alert('Por favor, escribe los nombres de todos los asistentes.');
+        return;
     }
 
-    // Función para procesar y enviar la confirmación
-    function sendConfirmation() {
-        const nameInputs = document.querySelectorAll('.guest-name');
-        let names = [];
-        let valid = true;
+    const totalAsistentes = listaNombres.length;
+    const mensajeNombres = listaNombres.join(', ');
 
-        nameInputs.forEach(input => {
-            if (input.value.trim() === '') {
-                valid = false;
-                input.style.borderColor = 'red';
-            } else {
-                input.style.borderColor = '#ccc';
-                names.push(input.value.trim());
-            }
-        });
+    // CONFIGURACIÓN DE ENVÍO POR WHATSAPP
+    // Cambia este número por tu WhatsApp real incluyendo el código de tu país (ej. 52 para México)
+    const numeroWhatsApp = "521234567890"; 
+    const textoMensaje = `¡Hola! Confirmo mi asistencia a la boda. Seremos en total ${totalAsistentes} persona(s). Nombres: ${mensajeNombres}.`;
+    const urlFinal = `https://wa.me{numeroWhatsApp}?text=${encodeURIComponent(textoMensaje)}`;
 
-        if (!valid) {
-            alert('Por favor, completa todos los nombres.');
-            return;
-        }
+    // Abre el WhatsApp del novio/novia listo para enviar el mensaje estructurado
+    window.open(urlFinal, '_blank');
 
-        const totalGuests = names.length;
-        const namesList = names.join(', ');
-
-        // Logica de envío: Aquí creamos un enlace directo a WhatsApp con los datos recopilados
-        const telefonoRECEPTOR = "521234567890"; // TODO: Reemplaza con tu número de WhatsApp con código de país
-        const mensaje = `¡Hola! Confirmo mi asistencia a la boda. Seremos ${totalGuests} persona(s). Nombres: ${namesList}.`;
-        const whatsappUrl = `https://wa.me{telefonoRECEPTOR}?text=${encodeURIComponent(mensaje)}`;
-
-        // Abrir WhatsApp en una nueva pestaña
-        window.open(whatsappUrl, '_blank');
-
-        // Mostrar paso final de agradecimiento
-        document.getElementById('step-2').classList.remove('active');
-        document.getElementById('step-3').classList.add('active');
-    }
+    // Mensaje de éxito en la pantalla
+    document.getElementById('rsvp-container').innerHTML = '<p style="color: green; font-weight: bold; font-size: 1.2em; margin-top: 20px;">¡Muchas gracias! Tu confirmación ha sido enviada por WhatsApp.</p>';
+}
 </script>
+
 
 </body>
 </html>
